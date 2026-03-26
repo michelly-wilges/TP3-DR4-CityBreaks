@@ -1,0 +1,66 @@
+﻿@page "{name}"
+@model CityBreaks.Web.Pages.CityManager.CityDetailsModel
+@{
+    ViewData["Title"] = "Detalhes da Cidade";
+}
+
+@if (Model.City == null)
+{
+    <div class="alert alert-warning mt-3">
+        Cidade nao encontrada.
+    </div>
+
+    <a asp-page="/Index" class="btn btn-secondary">Voltar ao menu</a>
+}
+else
+{
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="mb-1">@Model.City.Name</h1>
+            <p class="text-muted mb-0">
+                Pais: @Model.City.Country.CountryName (@Model.City.Country.CountryCode)
+            </p>
+        </div>
+        <a asp-page="/Index" class="btn btn-secondary">Voltar ao menu</a>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h5 class="card-title">Resumo da cidade</h5>
+            <p class="mb-2"><strong>Nome:</strong> @Model.City.Name</p>
+            <p class="mb-2"><strong>Pais:</strong> @Model.City.Country.CountryName</p>
+            <p class="mb-0"><strong>Quantidade de propriedades:</strong> @Model.City.Properties.Count</p>
+        </div>
+    </div>
+
+    <h4 class="mt-4">Propriedades cadastradas</h4>
+
+    @if (!Model.City.Properties.Any())
+    {
+        <div class="alert alert-info mt-3">
+            Nenhuma propriedade cadastrada para esta cidade.
+        </div>
+    }
+    else
+    {
+        <table class="table table-striped table-bordered align-middle mt-3">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Preco por noite</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var prop in Model.City.Properties)
+                {
+                    <tr>
+                        <td>@prop.Id</td>
+                        <td>@prop.Name</td>
+                        <td>R$ @prop.PricePerNight.ToString("F2")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}

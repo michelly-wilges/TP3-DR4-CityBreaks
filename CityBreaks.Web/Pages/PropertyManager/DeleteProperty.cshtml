@@ -1,0 +1,70 @@
+@page "{id:int?}"
+@model CityBreaks.Web.Pages.PropertyManager.DeletePropertyModel
+@{
+    ViewData["Title"] = "Excluir Propriedade";
+}
+
+<h1>Soft Delete de Propriedade</h1>
+
+<div class="mb-3">
+    <a asp-page="/Index" class="btn btn-secondary">Voltar ao menu</a>
+</div>
+
+@if (Model.Property is null)
+{
+    <div class="alert alert-info mt-3">
+        Selecione uma propriedade para excluir.
+    </div>
+
+    @if (Model.Properties.Any())
+    {
+        <table class="table table-striped mt-3">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Cidade</th>
+                    <th>Preço</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var property in Model.Properties)
+                {
+                    <tr>
+                        <td>@property.Name</td>
+                        <td>@property.City.Name</td>
+                        <td>R$ @property.PricePerNight.ToString("F2")</td>
+                        <td>
+                            <a asp-page="/PropertyManager/DeleteProperty" asp-route-id="@property.Id" class="btn btn-sm btn-danger">
+                                Excluir
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}
+else
+{
+    <div class="card mt-4">
+        <div class="card-body">
+            <h5 class="card-title">@Model.Property.Name</h5>
+            <p class="card-text">Cidade: @Model.Property.City.Name</p>
+            <p class="card-text">Preço por noite: R$ @Model.Property.PricePerNight.ToString("F2")</p>
+
+            <form method="post">
+                <input type="hidden" asp-for="Property.Id" />
+                <button type="submit" class="btn btn-danger">Confirmar exclusão</button>
+                <a asp-page="/PropertyManager/DeleteProperty" class="btn btn-secondary">Voltar para lista</a>
+            </form>
+        </div>
+    </div>
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.SuccessMessage))
+{
+    <div class="alert alert-success mt-4">
+        @Model.SuccessMessage
+    </div>
+}

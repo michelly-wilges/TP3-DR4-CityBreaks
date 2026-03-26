@@ -1,0 +1,49 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "CityBreaks - TP3";
+}
+
+<h1>Menu de Exercícios — CityBreaks</h1>
+
+<div class="menu">
+    <ul>
+        @foreach (var ex in Model.Exercises)
+        {
+            <li>
+                <a asp-page="@ex.Page">Exercício @ex.Number — @ex.Title</a>
+            </li>
+        }
+    </ul>
+</div>
+
+<style>
+    h1 {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .menu ul {
+        list-style-type: none;
+        padding: 0;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    .menu li {
+        border: 1px solid #ccc;
+        padding: 10px;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+
+    .menu a {
+        text-decoration: none;
+        font-weight: bold;
+        color: #0077cc;
+    }
+
+        .menu a:hover {
+            text-decoration: underline;
+        }
+</style>

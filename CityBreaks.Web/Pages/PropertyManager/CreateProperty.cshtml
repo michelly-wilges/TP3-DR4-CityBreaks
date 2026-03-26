@@ -1,0 +1,45 @@
+@page
+@model CityBreaks.Web.Pages.PropertyManager.CreatePropertyModel
+@{
+    ViewData["Title"] = "Cadastrar Propriedade";
+}
+
+<h1>Cadastrar Nova Propriedade</h1>
+
+<form method="post" class="mt-4">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Input.Name" class="form-label"></label>
+        <input asp-for="Input.Name" class="form-control" />
+        <span asp-validation-for="Input.Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.PricePerNight" class="form-label"></label>
+        <input asp-for="Input.PricePerNight" class="form-control" />
+        <span asp-validation-for="Input.PricePerNight" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Input.CityId" class="form-label"></label>
+        <select asp-for="Input.CityId" asp-items="Model.CityOptions" class="form-select">
+            <option value="">Selecione uma cidade</option>
+        </select>
+        <span asp-validation-for="Input.CityId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Salvar</button>
+    <a asp-page="/Index" class="btn btn-secondary">Voltar</a>
+</form>
+
+@if (!string.IsNullOrWhiteSpace(Model.SuccessMessage))
+{
+    <div class="alert alert-success mt-4">
+        @Model.SuccessMessage
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

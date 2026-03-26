@@ -1,0 +1,71 @@
+@page
+@model CityBreaks.Web.Pages.PropertyManager.FilterPropertiesModel
+@{
+    ViewData["Title"] = "Filtrar Propriedades";
+}
+
+<h1>Filtros Dinâmicos de Propriedades</h1>
+
+<form method="get" class="row g-3 mt-2">
+    <div class="col-md-3">
+        <label asp-for="MinPrice" class="form-label"></label>
+        <input asp-for="MinPrice" class="form-control" />
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="MaxPrice" class="form-label"></label>
+        <input asp-for="MaxPrice" class="form-control" />
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="CityName" class="form-label"></label>
+        <input asp-for="CityName" class="form-control" />
+    </div>
+
+    <div class="col-md-3">
+        <label asp-for="PropertyName" class="form-label"></label>
+        <input asp-for="PropertyName" class="form-control" />
+    </div>
+
+    <div class="col-12">
+        <button type="submit" class="btn btn-primary">Filtrar</button>
+        <a asp-page="/PropertyManager/FilterProperties" class="btn btn-secondary">Limpar</a>
+    </div>
+</form>
+
+<div class="alert alert-secondary mt-4">
+    <strong>Filtros aplicados:</strong>
+    Preço mínimo: @(Model.MinPrice?.ToString("F2") ?? "não informado") |
+    Preço máximo: @(Model.MaxPrice?.ToString("F2") ?? "não informado") |
+    Cidade: @(string.IsNullOrWhiteSpace(Model.CityName) ? "não informada" : Model.CityName) |
+    Propriedade: @(string.IsNullOrWhiteSpace(Model.PropertyName) ? "não informada" : Model.PropertyName)
+</div>
+
+@if (!Model.Properties.Any())
+{
+    <p class="mt-3">Nenhuma propriedade encontrada com os filtros informados.</p>
+}
+else
+{
+    <table class="table table-striped mt-3">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Cidade</th>
+                <th>País</th>
+                <th>Preço/Noite</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var property in Model.Properties)
+            {
+                <tr>
+                    <td>@property.Name</td>
+                    <td>@property.City.Name</td>
+                    <td>@property.City.Country.CountryName</td>
+                    <td>R$ @property.PricePerNight.ToString("F2")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

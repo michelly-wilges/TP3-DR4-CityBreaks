@@ -1,0 +1,87 @@
+@page "{id:int?}"
+@model CityBreaks.Web.Pages.PropertyManager.EditPropertyModel
+@{
+    ViewData["Title"] = "Editar Propriedade";
+}
+
+<h1>Editar Propriedade</h1>
+
+<div class="mb-3">
+    <a asp-page="/Index" class="btn btn-secondary">Voltar ao menu</a>
+</div>
+
+@if (Model.Property is null)
+{
+    <div class="alert alert-info mt-3">
+        Escolha uma propriedade para editar.
+    </div>
+
+    @if (Model.Properties.Any())
+    {
+        <table class="table table-striped mt-3">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Cidade</th>
+                    <th>Preço</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var property in Model.Properties)
+                {
+                    <tr>
+                        <td>@property.Name</td>
+                        <td>@property.City.Name</td>
+                        <td>R$ @property.PricePerNight.ToString("F2")</td>
+                        <td>
+                            <a asp-page="/PropertyManager/EditProperty" asp-route-id="@property.Id" class="btn btn-sm btn-primary">
+                                Editar
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+}
+else
+{
+    <form method="post" class="mt-4">
+        <input type="hidden" asp-for="Property.Id" />
+
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Property.Name" class="form-label"></label>
+            <input asp-for="Property.Name" class="form-control" />
+            <span asp-validation-for="Property.Name" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Property.PricePerNight" class="form-label"></label>
+            <input asp-for="Property.PricePerNight" class="form-control" />
+            <span asp-validation-for="Property.PricePerNight" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Property.CityId" class="form-label"></label>
+            <select asp-for="Property.CityId" asp-items="Model.CityOptions" class="form-select"></select>
+            <span asp-validation-for="Property.CityId" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Salvar alterações</button>
+        <a asp-page="/PropertyManager/EditProperty" class="btn btn-secondary">Voltar para lista</a>
+    </form>
+}
+
+@if (!string.IsNullOrWhiteSpace(Model.SuccessMessage))
+{
+    <div class="alert alert-success mt-4">
+        @Model.SuccessMessage
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
